@@ -257,12 +257,14 @@ const LUNDIS=['2027-01-04','2027-01-11','2027-01-18','2027-01-25','2027-02-01','
  '2027-04-26','2027-05-03','2027-05-10','2027-05-17','2027-05-24','2027-05-31','2027-06-07','2027-06-14','2027-06-21','2027-06-28'];
 const PERIODES=[['Janvier et février',0,6],['Mars et avril',6,12],['Avril à juillet',12,22]];
 const SERIES={
-'2027-01-04':{'5e':['tabletrou','fdec','angle3','prio','reduire'],'4e':['relsum','relprod','fsimpl','carre','moyenne'],'3e':['frac3','pctreste','equ','proba','duree','airetri','divis','reldec']},
-'2027-01-11':{'5e':['proddec','fdec','angle3','subst','reduire'],'4e':['relsum','relprod','fadd','carre','freq'],'3e':['sci','mediane','dev','transfo','evol','volpave','cote','prop4']},
-'2027-01-18':{'5e':['proddec','fde','unites','subst','reduire'],'4e':['relsum','relprio','fadd','carrediff','freq'],'3e':['ranger','fde','factid','angle3','vitesse','moyenne','coord','prog']},
-'2027-01-25':{'5e':['pdix','fde','unites','subst','airetri'],'4e':['prop4','relprio','fadd','carrediff','pct'],'3e':['p10','redpar','pctreste','circ','percercle','formes','pyth','equ']},
-'2027-02-01':{'5e':['pdix','fegale','euclid','subst','airetri'],'4e':['prop4','relquot','fadd','carrediff','pct'],'3e':['priorel','fact','scratch','freq','graph','airek','abs3','frac3']},
-'2027-02-08':{'5e':['recette','fegale','euclid','paren','airetri'],'4e':['prop4','relquot','fde','exprx','pct'],'3e':['fmul','exprx','probac','trans','convaire','phrase','cyl','evol']}};
+'2027-01-04':{'5e':['tabletrou','fdec','angle3','prio','reduire'],'4e':['relsum','relprod','fsimpl','carre','moyenne']},
+'2027-01-11':{'5e':['proddec','fdec','angle3','subst','reduire'],'4e':['relsum','relprod','fadd','carre','freq'],'3e':['frac3','pctreste','equ','proba','duree','airetri','divis','reldec']},
+'2027-01-18':{'5e':['proddec','fde','unites','subst','reduire'],'4e':['relsum','relprio','fadd','carrediff','freq'],'3e':['sci','mediane','dev','transfo','evol','volpave','cote','prop4']},
+'2027-01-25':{'5e':['pdix','fde','unites','subst','airetri'],'4e':['prop4','relprio','fadd','carrediff','pct'],'3e':['ranger','fde','factid','angle3','vitesse','moyenne','coord','prog']},
+'2027-02-01':{'5e':['pdix','fegale','euclid','subst','airetri'],'4e':['prop4','relquot','fadd','carrediff','pct'],'3e':['p10','redpar','pctreste','circ','percercle','formes','pyth','equ']},
+'2027-02-08':{'5e':['recette','fegale','euclid','paren','airetri'],'4e':['prop4','relquot','fde','exprx','pct'],'3e':['priorel','fact','scratch','freq','graph','airek','abs3','frac3']},
+/* les 3e commencent le 14 janvier : leur 6e série tombe à la rentrée de mars */
+'2027-03-01':{'3e':['fmul','exprx','probac','trans','convaire','phrase','cyl','evol']}};
 /* Questions de remplacement (bouton « Changer cette question ») */
 const RESERVE={'5e':['decadd','trou','fcomp','fabs','dix','supp','fent','codage','motifs','formes','relcomp','div2510','fadd5','fquot'],
 '4e':['mediane','reduire','angle3','duree','pdix','formes','pyth','carre','subst','fsimpl','decadd'],
@@ -303,12 +305,11 @@ function questions(e){const base=SERIES[e.l][e.niv],R=RESERVE[e.niv].filter(i=>!
 /* ---------- accueil ---------- */
 let choix=null,ouvert=null;
 function accueil(){document.title='Automatismes';document.body.removeAttribute('data-n');const a=auj();const l=choix||semaineDuJour(),i=LUNDIS.indexOf(l),S=SERIES[l];
-  const but=n=>S&&S[n]?`<section class="carte" data-n="${n}"><h2>${n}<span>${n==='3e'?`Brevet n° ${num3(l)}, jeudi ${jm(plus(l,3))}`:`${S[n].length} questions par cours`}</span></h2><ol>${S[n].map(i=>`<li>${G[i].t}</li>`).join('')}</ol><button data-va="${n}|${l}">Ouvrir la série</button></section>`:`<section class="carte" data-n="${n}"><h2>${n}</h2><p>Série pas encore prête</p></section>`;
-  const ligne=l=>{const S=SERIES[l];return`<div class="lig${l===(choix||semaineDuJour())?' act':''}"><span>${jm(l)}${l===semaineDuJour()?`<small>${l<=a?'en cours':'la prochaine'}</small>`:''}</span>${S?['5e','4e','3e'].map(n=>`<button data-n="${n}" data-va="${n}|${l}" aria-label="${n}, semaine du ${jm(l)}">${n}</button>`).join('')+`<button class="th" data-th="${l}" aria-expanded="${ouvert===l}">Thèmes</button>`:'<i>à venir</i>'}</div>`+(ouvert===l?`<div class="det">${['5e','4e','3e'].map(n=>`<div data-n="${n}"><b>${n}</b><ul>${S[n].map(i=>`<li>${G[i].t}</li>`).join('')}</ul></div>`).join('')}</div>`:'')};
+  const but=n=>S&&S[n]?`<section class="carte" data-n="${n}"><h2>${n}<span>${n==='3e'?`${S[n].length} questions, jeudi ${jm(plus(l,3))}`:`${S[n].length} questions par cours`}</span></h2><ol>${S[n].map(i=>`<li>${G[i].t}</li>`).join('')}</ol><button data-va="${n}|${l}">Ouvrir la série</button></section>`:`<section class="carte" data-n="${n}"><h2>${n}</h2><p>${S?'Pas de série cette semaine':'Série pas encore prête'}</p></section>`;
+  const ligne=l=>{const S=SERIES[l];return`<div class="lig${l===(choix||semaineDuJour())?' act':''}"><span>${jm(l)}${l===semaineDuJour()?`<small>${l<=a?'en cours':'la prochaine'}</small>`:''}</span>${S?['5e','4e','3e'].map(n=>!S[n]?'<span></span>':`<button data-n="${n}" data-va="${n}|${l}" aria-label="${n}, semaine du ${jm(l)}">${n}</button>`).join('')+`<button class="th" data-th="${l}" aria-expanded="${ouvert===l}">Thèmes</button>`:'<i>à venir</i>'}</div>`+(ouvert===l?`<div class="det">${['5e','4e','3e'].filter(n=>S[n]).map(n=>`<div data-n="${n}"><b>${n}</b><ul>${S[n].map(i=>`<li>${G[i].t}</li>`).join('')}</ul></div>`).join('')}</div>`:'')};
   $('#accueil').innerHTML=`<div class="sem"><h1>Semaine du ${jm(l)}</h1><button data-s="${i-1}" ${i?'':'disabled'} aria-label="Semaine précédente">‹</button><button data-s="${LUNDIS.indexOf(semaineDuJour())}">Aujourd’hui</button><button data-s="${i+1}" ${i<LUNDIS.length-1?'':'disabled'} aria-label="Semaine suivante">›</button></div>
   <div class="niv">${['5e','4e','3e'].map(but).join('')}</div>
   <section class="hist"><h2>Toutes les semaines</h2>${PERIODES.map(([t,x,y])=>`<h3>${t}</h3>${LUNDIS.slice(x,y).map(ligne).join('')}`).join('')}</section>`}
-const num3=l=>LUNDIS.filter(x=>SERIES[x]&&SERIES[x]['3e']&&x<=l).length;
 $('#accueil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s!==undefined){choix=LUNDIS[+b.dataset.s];accueil()}
   else if(b.dataset.th){ouvert=ouvert===b.dataset.th?null:b.dataset.th;accueil();const q=$(`[data-th="${b.dataset.th}"]`);q&&q.focus({preventScroll:true})}
   else if(b.dataset.va){const[n,l]=b.dataset.va.split('|');const a=auj();const d=n==='3e'?plus(l,3):a>=l&&a<=plus(l,4)?a:l;choix=l;aller(adresse({niv:n,d,v:0,ch:Array(SERIES[l][n].length).fill(0)}))}});
@@ -324,7 +325,7 @@ function basculeT(){if(fin){tps=Math.max(0,Math.ceil((fin-Date.now())/1000));fin
 /* ---------- série ---------- */
 let Q=[],part=0;
 function serie(neuf=true){document.body.dataset.n=E.niv;Q=questions(E);if(neuf)cale();const n3=E.niv==='3e';document.title=`${E.niv}, ${jm(E.d)}`;
-  $('#serie').innerHTML=`<div class="bar"><button data-a="acc">Accueil</button><span class="tit">${E.niv} · ${n3?`Brevet n° ${num3(E.l)} · jeudi ${jm(E.d)}`:`${JOURS[E.k]} ${jm(E.d)}`}${E.v?` · série ${E.v+1}`:''}</span>
+  $('#serie').innerHTML=`<div class="bar"><button data-a="acc">Accueil</button><span class="tit">${E.niv} · ${JOURS[E.k]} ${jm(E.d)}${E.v?` · série ${E.v+1}`:''}</span>
    ${n3?`<div class="jours" role="group" aria-label="Questions affichées">${['Tout','1 à 4','5 à 8'].map((t,k)=>`<button data-p="${k}" aria-pressed="${k===part}">${t}</button>`).join('')}</div>`:`<div class="jours" role="group" aria-label="Jour">${JOURS.map((j,k)=>`<button data-j="${k}" aria-pressed="${k===E.k}" aria-label="${j}">${j.slice(0,3)}</button>`).join('')}</div>`}
    <div class="jours"><button data-t="-30" aria-label="Enlever 30 secondes">−30 s</button><button class="tps" data-a="tps"></button><button data-t="30" aria-label="Ajouter 30 secondes">+30 s</button></div><button data-a="autre">Autres nombres</button><button class="plein" data-a="rep">${vu?'Cacher':'Réponses'}</button><button data-a="ecr">Plein écran</button></div>
   <div class="gr${n3?part?' huit demi':' huit':''}${vu?' vu':''}">${Q.map((x,i)=>`<section class="case" data-i="${i}" tabindex="0" role="button" aria-label="Agrandir la question ${i+1}"><span class="num">${i+1}</span><button class="chg" data-c="${i}" title="Remplacer par un autre type de question">Changer</button><div class="cor${x.f?' af':''}"><div class="en">${T(x.q)}</div>${x.f||''}</div><div class="rep"><span>${T(x.a)}</span></div></section>`).filter((_,i)=>!n3||!part||(i>3)===(part===2)).join('')}</div>`;

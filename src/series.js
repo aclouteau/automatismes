@@ -4,12 +4,14 @@ const LUNDIS=['2027-01-04','2027-01-11','2027-01-18','2027-01-25','2027-02-01','
  '2027-04-26','2027-05-03','2027-05-10','2027-05-17','2027-05-24','2027-05-31','2027-06-07','2027-06-14','2027-06-21','2027-06-28'];
 const PERIODES=[['Janvier et février',0,6],['Mars et avril',6,12],['Avril à juillet',12,22]];
 const SERIES={
-'2027-01-04':{'5e':['tabletrou','fdec','angle3','prio','reduire'],'4e':['relsum','relprod','fsimpl','carre','moyenne'],'3e':['frac3','pctreste','equ','proba','duree','airetri','divis','reldec']},
-'2027-01-11':{'5e':['proddec','fdec','angle3','subst','reduire'],'4e':['relsum','relprod','fadd','carre','freq'],'3e':['sci','mediane','dev','transfo','evol','volpave','cote','prop4']},
-'2027-01-18':{'5e':['proddec','fde','unites','subst','reduire'],'4e':['relsum','relprio','fadd','carrediff','freq'],'3e':['ranger','fde','factid','angle3','vitesse','moyenne','coord','prog']},
-'2027-01-25':{'5e':['pdix','fde','unites','subst','airetri'],'4e':['prop4','relprio','fadd','carrediff','pct'],'3e':['p10','redpar','pctreste','circ','percercle','formes','pyth','equ']},
-'2027-02-01':{'5e':['pdix','fegale','euclid','subst','airetri'],'4e':['prop4','relquot','fadd','carrediff','pct'],'3e':['priorel','fact','scratch','freq','graph','airek','abs3','frac3']},
-'2027-02-08':{'5e':['recette','fegale','euclid','paren','airetri'],'4e':['prop4','relquot','fde','exprx','pct'],'3e':['fmul','exprx','probac','trans','convaire','phrase','cyl','evol']}};
+'2027-01-04':{'5e':['tabletrou','fdec','angle3','prio','reduire'],'4e':['relsum','relprod','fsimpl','carre','moyenne']},
+'2027-01-11':{'5e':['proddec','fdec','angle3','subst','reduire'],'4e':['relsum','relprod','fadd','carre','freq'],'3e':['frac3','pctreste','equ','proba','duree','airetri','divis','reldec']},
+'2027-01-18':{'5e':['proddec','fde','unites','subst','reduire'],'4e':['relsum','relprio','fadd','carrediff','freq'],'3e':['sci','mediane','dev','transfo','evol','volpave','cote','prop4']},
+'2027-01-25':{'5e':['pdix','fde','unites','subst','airetri'],'4e':['prop4','relprio','fadd','carrediff','pct'],'3e':['ranger','fde','factid','angle3','vitesse','moyenne','coord','prog']},
+'2027-02-01':{'5e':['pdix','fegale','euclid','subst','airetri'],'4e':['prop4','relquot','fadd','carrediff','pct'],'3e':['p10','redpar','pctreste','circ','percercle','formes','pyth','equ']},
+'2027-02-08':{'5e':['recette','fegale','euclid','paren','airetri'],'4e':['prop4','relquot','fde','exprx','pct'],'3e':['priorel','fact','scratch','freq','graph','airek','abs3','frac3']},
+/* les 3e commencent le 14 janvier : leur 6e série tombe à la rentrée de mars */
+'2027-03-01':{'3e':['fmul','exprx','probac','trans','convaire','phrase','cyl','evol']}};
 /* Questions de remplacement (bouton « Changer cette question ») */
 const RESERVE={'5e':['decadd','trou','fcomp','fabs','dix','supp','fent','codage','motifs','formes','relcomp','div2510','fadd5','fquot'],
 '4e':['mediane','reduire','angle3','duree','pdix','formes','pyth','carre','subst','fsimpl','decadd'],
